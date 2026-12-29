@@ -1,0 +1,94 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "switchboard-fans",
+  "private": true,
+  "description": "Boost the Mac's fans for a short while through the Switchboard app.",
+  "categories": [
+    "System"
+  ],
+  "license": "MIT",
+  "author": "shayaansultan",
+  "scripts": {
+    "check": "ray build -I -o dist && tsc --noEmit",
+    "install-extension": "ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.1.2"
+  },
+  "icon": "icon.png",
+  "commands": [
+    {
+      "name": "boost",
+      "title": "Boost Fans for ...",
+      "subtitle": "Switchboard",
+      "description": "Boost every fan to a speed, for a number of minutes",
+      "mode": "no-view",
+      "keywords": [
+        "fan",
+        "cool"
+      ],
+      "arguments": [
+        {
+          "name": "speed",
+          "placeholder": "Speed %",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "minutes",
+          "placeholder": "Minutes",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle Fan Boost",
+      "subtitle": "Switchboard",
+      "description": "Start a boost at your usual speed and length, or stop the one that is running",
+      "mode": "no-view"
+    },
+    {
+      "name": "stop",
+      "title": "Stop Fan Boost",
+      "subtitle": "Switchboard",
+      "description": "Hand the fans back to macOS",
+      "mode": "no-view"
+    },
+    {
+      "name": "status",
+      "title": "Fan Status",
+      "subtitle": "Switchboard",
+      "description": "Show whether a boost is running, and how hot the Mac is",
+      "mode": "no-view",
+      "interval": "1m"
+    }
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "preferences": [
+    {
+      "name": "speed",
+      "title": "Usual speed (%)",
+      "description": "For Toggle Fan Boost, and for Boost Fans when Speed is left empty. 0 to 100 in steps of 5.",
+      "type": "textfield",
+      "required": false,
+      "default": "75"
+    },
+    {
+      "name": "minutes",
+      "title": "Usual length (minutes)",
+      "description": "For Toggle Fan Boost, and for Boost Fans when Minutes is left empty. 0 runs until you stop it.",
+      "type": "textfield",
+      "required": false,
+      "default": "15"
+    }
+  ],
+  "title": "Switchboard Fans"
+}
