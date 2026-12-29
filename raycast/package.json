@@ -25,7 +25,7 @@
       "name": "boost",
       "title": "Boost Fans for ...",
       "subtitle": "Switchboard",
-      "description": "Boost every fan to a speed, for a number of minutes",
+      "description": "Boost every fan for a length of time, at your usual speed or another",
       "mode": "no-view",
       "keywords": [
         "fan",
@@ -33,14 +33,20 @@
       ],
       "arguments": [
         {
-          "name": "speed",
-          "placeholder": "Speed %",
+          "name": "hours",
+          "placeholder": "Hours",
           "type": "text",
           "required": false
         },
         {
           "name": "minutes",
           "placeholder": "Minutes",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "placeholder": "Speed %",
           "type": "text",
           "required": false
         }
@@ -84,7 +90,7 @@
     {
       "name": "minutes",
       "title": "Usual length (minutes)",
-      "description": "For Toggle Fan Boost, and for Boost Fans when Minutes is left empty. 0 runs until you stop it.",
+      "description": "For Toggle Fan Boost, and for Boost Fans when Hours and Minutes are left empty. 0 runs until you stop it.",
       "type": "textfield",
       "required": false,
       "default": "15"

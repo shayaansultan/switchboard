@@ -226,9 +226,9 @@ ad-hoc build hides Fans. It is hidden on a Mac with no fans. Read
 `raycast/` is a [Raycast](https://raycast.com) extension for the same boosts. A
 boost starts Switchboard in the background when it is not running:
 
-- **Boost Fans for ...** takes a speed and a number of minutes; an empty field
-  uses your usual one (75% and 15 minutes until you change them in the
-  extension's settings).
+- **Boost Fans for ...** takes hours, minutes and a speed, all optional. With no
+  time it runs for your usual length, and with no speed at your usual speed (15
+  minutes and 75% until you change them in the extension's settings).
 - **Toggle Fan Boost** and **Stop Fan Boost** suit a hotkey.
 - **Fan Status** shows the boost, its time left and the CPU temperature beside
   its name in Raycast's search. Open it once to start the updates.
