@@ -14,6 +14,7 @@ its time limit, after sleep, or across a restart.
 | `src/native/system/bridge` (system bridge) | the user, a child of the main process | Reads fans and CPU temperature (no root needed), installs the helper, talks to it over XPC. |
 | `src/fans.ts`, `src/system-bridge.ts`      | Electron main process                 | Runs the bridge, keeps the state the window, tray and CLI read.                             |
 | `src/renderer/fans.tsx`                    | the window                            | The button and popover.                                                                     |
+| `raycast/`                                 | Raycast                               | Commands that ask the app for a boost over the CLI's control socket.                        |
 
 The bridge lives in `Contents/MacOS`, beside the app's executable, so
 `SMAppService` finds the helper's launchd plist in

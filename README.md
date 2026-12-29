@@ -221,6 +221,25 @@ works in an install signed with a certificate (see [Install](#install)); an
 ad-hoc build hides Fans. It is hidden on a Mac with no fans. Read
 [Fan control](docs/fan-control.md) for how it works.
 
+### From Raycast
+
+`raycast/` is a [Raycast](https://raycast.com) extension for the same boosts. A
+boost starts Switchboard in the background when it is not running:
+
+- **Boost Fans for ...** takes a speed and a number of minutes; an empty field
+  uses your usual one (75% and 15 minutes until you change them in the
+  extension's settings).
+- **Toggle Fan Boost** and **Stop Fan Boost** suit a hotkey.
+- **Fan Status** shows the boost, its time left and the CPU temperature beside
+  its name in Raycast's search. Open it once to start the updates.
+
+It is not in the Raycast Store. Install it from a checkout:
+
+```bash
+bun install && cd raycast && bun install
+bun run install-extension   # Ctrl-C once Raycast lists it; it stays installed
+```
+
 ## Light or dark
 
 The window follows the Mac's light or dark mode. The button after Fans in

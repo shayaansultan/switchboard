@@ -66,6 +66,10 @@ bun run cli -- list --human     # the CLI straight from source
   [Fan control](docs/fan-control.md). `src/caffeinate.ts`,
   `src/shared/caffeinate.ts`: keeping the Mac awake, lid closed optional; see
   [Caffeinate](docs/caffeinate.md).
+- `raycast/`: the Raycast extension for fan boosts, a package of its own that
+  bundles `src/app-control.ts` and `src/shared/fans.ts`. `bun run check` here
+  only formats and lints it; after changing it or those files, run
+  `bun install && bun run check` in `raycast/`.
 - `src/cli.ts` and `src/cli/`: the `switchboard` command. JSON on stdout by
   default, `--human` for prose; `src/cli/output.ts` is the contract.
 - `src/buckets/`: proxy buckets, the local proxy and its worker.
