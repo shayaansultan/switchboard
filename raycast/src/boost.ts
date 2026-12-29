@@ -1,9 +1,10 @@
 import { getPreferenceValues } from '@raycast/api';
-import { boost, run } from './fans';
+import { boost, run, typed } from './fans';
 
-/** Boosts to the typed speed and minutes; an empty field takes the usual one from the preferences. */
+/** Boosts for the typed hours and minutes at the typed speed; what is left empty comes from the preferences. */
 export default (props: { arguments: Arguments.Boost }) => {
   const usual = getPreferenceValues<Preferences>();
-  const { speed, minutes } = props.arguments;
-  return run(() => boost(speed || usual.speed, minutes || usual.minutes));
+  const { hours, minutes, speed } = props.arguments;
+  const time = hours || minutes ? typed(hours || '0') * 60 + typed(minutes || '0') : typed(usual.minutes);
+  return run(() => boost(speed || usual.speed, time));
 };

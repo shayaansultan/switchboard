@@ -8,6 +8,7 @@ import { launchCommand, LaunchType, PopToRootType, showHUD, showToast, Toast } f
 import { requestApp, type AppCommand } from '../../src/app-control';
 import { CliError } from '../../src/cli/output';
 import { isFanLevel, isFanMinutes, NOTICE_TEXT, UNAVAILABLE_TEXT, type FanState } from '../../src/shared/fans';
+import { duration } from '../../src/shared/time';
 
 type FanRequest = Omit<Extract<AppCommand, { command: 'fans' }>, 'command'>;
 export type Fans = Extract<FanState, { status: 'ready' }>;
@@ -41,21 +42,19 @@ async function openAndAsk(request: FanRequest): Promise<Fans> {
   throw new Error('Switchboard did not start');
 }
 
-// A field left blank, in Raycast or its settings, is not a 0.
-const whole = (text: string) => (/^\d+%?$/.test(text.trim()) ? parseInt(text, 10) : NaN);
-const length = (minutes: number) => (minutes === 0 ? 'until you stop it' : `for ${minutes} min`);
+/** A typed number, or NaN; a field left blank, in Raycast or its settings, is not a 0. */
+export const typed = (text: string) => (/^\d+(\.\d+)?$/.test(text.trim()) ? Number(text) : NaN);
 
-/** Starts a boost from what was typed, or throws with why it did not start. Returns what to say. */
-export async function boost(speed: string, minutes: string): Promise<string> {
-  const level = whole(speed);
+/** Starts a boost from a typed speed, or throws with why it did not start. Returns what to say. */
+export async function boost(speed: string, minutes: number): Promise<string> {
+  const level = typed(speed.replace('%', ''));
   if (!isFanLevel(level)) throw new Error('Speed is 0 to 100 in steps of 5');
-  const time = whole(minutes);
-  if (!isFanMinutes(time)) throw new Error('Minutes is a whole number from 0 (until you stop it) to 1440');
-  const request: FanRequest = { action: 'set', level, minutes: time };
+  if (!isFanMinutes(minutes)) throw new Error('Time is whole minutes, up to 24 hours');
+  const request: FanRequest = { action: 'set', level, minutes };
   const fans = (await askFans(request)) ?? (await openAndAsk(request));
   // The app answers with the state it observed, so a refused boost is not an error reply.
   if (fans.level !== level) throw new Error(NOTICE_TEXT[fans.notice ?? 'control-failed']);
-  return `Boosting the fans to ${level}% ${length(time)}`;
+  return `Boosting the fans to ${level}% ${minutes === 0 ? 'until you stop it' : `for ${duration(minutes * 60_000)}`}`;
 }
 
 /** Hands the fans back to macOS, or throws with why that failed. Returns what to say. */
@@ -70,7 +69,10 @@ export function summary(fans: Fans | null, now = Date.now()): string {
   if (!fans) return 'macOS controls the fans · Switchboard is closed';
   const heat = fans.temperature === null ? '' : ` · ${Math.round(fans.temperature)} °C`;
   if (fans.level === null) return `macOS controls the fans${heat}`;
-  const left = fans.endsAt === null ? 'until stopped' : `${Math.max(1, Math.ceil((fans.endsAt - now) / 60_000))}m left`;
+  const left =
+    fans.endsAt === null
+      ? 'until stopped'
+      : `${duration(Math.max(1, Math.ceil((fans.endsAt - now) / 60_000)) * 60_000)} left`;
   return `✓ Boosting at ${fans.level}% · ${left}${heat}`;
 }
 
