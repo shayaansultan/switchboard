@@ -177,7 +177,11 @@ export function FanControl() {
     body = (
       <>
         <StatusLine tone={foreign ? 'warn' : 'on'}>
-          {foreign ? 'Another app is controlling the fans' : 'macOS is controlling the fans'}
+          {foreign
+            ? 'Another app is controlling the fans'
+            : busy
+              ? 'Stopped fans take a few seconds to start'
+              : 'macOS is controlling the fans'}
         </StatusLine>
         {ready.stop ? <Note onDismiss={run('dismiss')}>Boost ended because {STOP_TEXT[ready.stop]}.</Note> : null}
         {ready.notice ? (

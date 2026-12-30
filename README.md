@@ -233,6 +233,10 @@ boost starts Switchboard in the background when it is not running:
 - **Fan Status** shows the boost, its time left and the CPU temperature beside
   its name in Raycast's search. Open it once to start the updates.
 
+Raycast closes as soon as you press Enter, and a second message says when the
+fans have taken the speed. Fans that had stopped take several seconds, because
+macOS does not give up control of them at once.
+
 It is not in the Raycast Store. Install it from a checkout:
 
 ```bash

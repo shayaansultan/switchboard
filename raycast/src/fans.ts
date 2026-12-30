@@ -29,9 +29,12 @@ export async function askFans(request: FanRequest): Promise<Fans | null> {
   throw new Error(state.status === 'unavailable' ? UNAVAILABLE_TEXT[state.reason] : 'Still checking the fans.');
 }
 
+/** Closes Raycast and says what is happening; the command runs on, since stopped fans take seconds to start. */
+const announce = (text: string) => showHUD(text, { clearRootSearch: true, popToRootType: PopToRootType.Immediate });
+
 /** Starts Switchboard behind other windows, then sends the request once it answers. */
 async function openAndAsk(request: FanRequest): Promise<Fans> {
-  await showToast(Toast.Style.Animated, 'Opening Switchboard');
+  await showHUD('Opening Switchboard…');
   await promisify(execFile)('/usr/bin/open', ['-gj', '-b', 'dev.shayaan.switchboard']);
   // A cold start takes a few seconds; null means the request was never sent, so asking again is safe.
   for (let tries = 0; tries < 60; tries++) {
@@ -51,6 +54,7 @@ export async function boost(speed: string, minutes: number): Promise<string> {
   if (!isFanLevel(level)) throw new Error('Speed is 0 to 100 in steps of 5');
   if (!isFanMinutes(minutes)) throw new Error('Time is whole minutes, up to 24 hours');
   const request: FanRequest = { action: 'set', level, minutes };
+  await announce(`Starting the fans at ${level}%…`);
   const fans = (await askFans(request)) ?? (await openAndAsk(request));
   // The app answers with the state it observed, so a refused boost is not an error reply.
   if (fans.level !== level) throw new Error(NOTICE_TEXT[fans.notice ?? 'control-failed']);
@@ -59,6 +63,7 @@ export async function boost(speed: string, minutes: number): Promise<string> {
 
 /** Hands the fans back to macOS, or throws with why that failed. Returns what to say. */
 export async function stopBoost(): Promise<string> {
+  await announce('Stopping the fan boost…');
   const fans = await askFans({ action: 'system' });
   if (fans && fans.level !== null) throw new Error(NOTICE_TEXT[fans.notice ?? 'helper-unavailable']);
   return 'macOS controls the fans';
@@ -76,14 +81,14 @@ export function summary(fans: Fans | null, now = Date.now()): string {
   return `✓ Boosting at ${fans.level}% · ${left}${heat}`;
 }
 
-/** Runs a command's action, then shows its message, or its error while Raycast is still open. */
+/** Runs a command's action, then shows its message or its error. */
 export async function run(action: () => Promise<string>): Promise<void> {
   try {
-    const message = await action();
+    await showHUD(await action());
     // Fan Status shows the change at once; it can be turned off in Raycast's settings.
     await launchCommand({ name: 'status', type: LaunchType.Background }).catch(() => {});
-    await showHUD(message, { clearRootSearch: true, popToRootType: PopToRootType.Immediate });
   } catch (error) {
-    await showToast(Toast.Style.Failure, 'Fans', error instanceof Error ? error.message : String(error));
+    // Raycast shows a toast as a HUD once its window is closed, so the reason is the title.
+    await showToast(Toast.Style.Failure, error instanceof Error ? error.message : String(error));
   }
 }

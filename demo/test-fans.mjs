@@ -192,6 +192,13 @@ try {
   assert.deepEqual(await calls(), []);
   await page.screenshot({ path: path.join(output, 'idle-first.png') });
 
+  // Stopped fans take seconds to start, so the wait is explained.
+  await publish({ ...system, helper: 'installed', busy: true });
+  await waitText('Stopped fans take a few seconds to start');
+  assert.equal(await button('Starting boost…').isDisabled(), true);
+  await page.screenshot({ path: path.join(output, 'starting.png') });
+  await publish(system);
+
   // The first boost waits for approval, and can be cancelled.
   await button('Set up and boost').click();
   await waitText('The boost starts once it’s allowed');
