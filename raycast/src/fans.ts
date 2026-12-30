@@ -32,10 +32,10 @@ export async function askFans(request: FanRequest): Promise<Fans | null> {
 /** Closes Raycast and says what is happening; the command runs on, since stopped fans take seconds to start. */
 const announce = (text: string) => showHUD(text, { clearRootSearch: true, popToRootType: PopToRootType.Immediate });
 
-/** Starts Switchboard behind other windows, then sends the request once it answers. */
+/** Starts Switchboard in the menu bar without its window, then sends the request once it answers. */
 async function openAndAsk(request: FanRequest): Promise<Fans> {
   await showHUD('Opening Switchboard…');
-  await promisify(execFile)('/usr/bin/open', ['-gj', '-b', 'dev.shayaan.switchboard']);
+  await promisify(execFile)('/usr/bin/open', ['-gj', '-b', 'dev.shayaan.switchboard', '--args', '--hidden']);
   // A cold start takes a few seconds; null means the request was never sent, so asking again is safe.
   for (let tries = 0; tries < 60; tries++) {
     await setTimeout(250);

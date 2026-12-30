@@ -224,7 +224,8 @@ ad-hoc build hides Fans. It is hidden on a Mac with no fans. Read
 ### From Raycast
 
 `raycast/` is a [Raycast](https://raycast.com) extension for the same boosts. A
-boost starts Switchboard in the background when it is not running:
+boost starts Switchboard in the menu bar, without its window, when it is not
+running:
 
 - **Boost Fans for ...** takes hours, minutes and a speed, all optional. With no
   time it runs for your usual length, and with no speed at your usual speed (15

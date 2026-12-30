@@ -1379,8 +1379,8 @@ app.whenReady().then(async () => {
   // Closing the bridge ends its connection, and the helper gives back any
   // boost or lid-closed hold; the power assertion goes with the process.
   app.on('will-quit', () => systemBridge?.close());
-  // Launched at login: stay in the menu bar, don't pop the window.
-  const hidden = app.getLoginItemSettings().wasOpenedAtLogin;
+  // Launched at login, or by Raycast for a boost: stay in the menu bar, don't pop the window.
+  const hidden = app.getLoginItemSettings().wasOpenedAtLogin || process.argv.includes('--hidden');
   if (!hidden) createWindow();
   void resumeInterruptedBuckets();
   // Asleep or locked, there is nobody to show numbers to.
